@@ -30,7 +30,9 @@ final class UsbDeviceWatcher: NSObject, FlutterStreamHandler {
 
   private func matchingDictionary() -> CFDictionary {
     let matching = IOServiceMatching("IOUSBHostDevice") as NSMutableDictionary
-    matching["idVendor"] = UsbDeviceWatcher.appleVendorId
+    // idVendor alone is not a valid USB matching combination, so match it as a
+    // plain registry property instead.
+    matching[kIOPropertyMatchKey] = ["idVendor": UsbDeviceWatcher.appleVendorId]
     return matching
   }
 

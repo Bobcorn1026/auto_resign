@@ -67,6 +67,7 @@ class AppController extends ChangeNotifier {
   Future<void> _queue = Future.value();
   final Set<String> _autoQueued = {};
   StreamSubscription<UsbEvent>? _usbSub;
+  Future<void> _logWrite = Future.value();
 
   List<LibraryApp> get apps => data.apps;
   bool get busy => _pending > 0;
@@ -88,6 +89,17 @@ class AppController extends ChangeNotifier {
 
   AppStatus statusOf(LibraryApp app) =>
       statuses[app.id] ?? const AppStatus(AppPhase.idle);
+
+  /// Completes once every queued task (including ones queued meanwhile) ran.
+  @visibleForTesting
+  Future<void> whenIdle() async {
+    while (true) {
+      final current = _queue;
+      await current;
+      await _logWrite;
+      if (identical(current, _queue)) return;
+    }
+  }
 
   Future<void> init() async {
     data = await store.load();
@@ -475,15 +487,17 @@ class AppController extends ChangeNotifier {
     if (log.length > 500) log.removeRange(0, log.length - 500);
     notifyListeners();
     final file = File('${store.root}/log.txt');
-    file.parent
-        .create(recursive: true)
-        .then(
-          (_) => file.writeAsString(
-            '${t.toIso8601String()} $message\n',
-            mode: FileMode.append,
-          ),
-        )
-        .catchError((_) => file);
+    _logWrite = _logWrite.then((_) async {
+      try {
+        await file.parent.create(recursive: true);
+        await file.writeAsString(
+          '${t.toIso8601String()} $message\n',
+          mode: FileMode.append,
+        );
+      } on FileSystemException {
+        // The log file is a debugging aid; never fail work because of it.
+      }
+    });
   }
 
   String _nextExpiryText(Device device) {
