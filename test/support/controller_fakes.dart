@@ -146,11 +146,14 @@ class Harness {
   static Future<Harness> create({
     List<LibraryApp> apps = const [],
     bool signedIn = true,
+    bool installedInApplications = false,
+    Directory? root,
   }) async {
-    final root = await Directory.systemTemp.createTemp('auto_resign_test');
     final runner = FakeProcessRunner();
+    final reuse = root != null;
+    root ??= await Directory.systemTemp.createTemp('auto_resign_test');
     final store = LibraryStore(root.path, runner);
-    await store.save(LibraryData(apps: [...apps]));
+    if (!reuse) await store.save(LibraryData(apps: [...apps]));
     final controller = AppController(
       deviceService: FakeDeviceService(),
       profileService: FakeProfileService(now.add(const Duration(days: 7))),
@@ -162,6 +165,7 @@ class Harness {
       clock: () => now,
       attachDelay: Duration.zero,
       attachRetries: 3,
+      isInstalledApp: () => installedInApplications,
     );
     return Harness._(controller, root);
   }

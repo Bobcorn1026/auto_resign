@@ -6,22 +6,32 @@ import 'process_runner.dart';
 
 /// Saved state: the app list and settings.
 class LibraryData {
-  LibraryData({List<LibraryApp>? apps, this.thresholdDays = 2})
-    : apps = apps ?? [];
+  LibraryData({
+    List<LibraryApp>? apps,
+    this.thresholdDays = 2,
+    this.launchAtLoginInitialized = false,
+  }) : apps = apps ?? [];
 
   final List<LibraryApp> apps;
 
   /// Re-sign when a signature expires within this many days.
   int thresholdDays;
 
+  /// Launch-at-login was switched on automatically once (first run from
+  /// /Applications); after that it is the user's choice.
+  bool launchAtLoginInitialized;
+
   Map<String, dynamic> toJson() => {
     'version': 1,
     'thresholdDays': thresholdDays,
+    'launchAtLoginInitialized': launchAtLoginInitialized,
     'apps': [for (final a in apps) a.toJson()],
   };
 
   factory LibraryData.fromJson(Map<String, dynamic> json) => LibraryData(
     thresholdDays: json['thresholdDays'] as int? ?? 2,
+    launchAtLoginInitialized:
+        json['launchAtLoginInitialized'] as bool? ?? false,
     apps: [
       for (final a in (json['apps'] as List? ?? const []))
         LibraryApp.fromJson((a as Map).cast<String, dynamic>()),

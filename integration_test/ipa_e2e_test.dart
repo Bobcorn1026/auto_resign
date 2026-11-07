@@ -1,6 +1,6 @@
 // Manual end-to-end check against the real iPhone and Xcode account.
-// Run: flutter test test_manual/ipa_e2e_test.dart --dart-define=IPA=<path> --dart-define=UDID=<udid>
-// Not under test/ so flutter_check.sh never runs it.
+// Run: flutter test integration_test/ipa_e2e_test.dart --dart-define=IPA=<path> --dart-define=UDID=<udid>
+// Not under test/ so flutter_check.sh never runs it (it uses the real phone).
 import 'dart:io';
 
 import 'package:auto_resign/app_controller.dart';
@@ -43,7 +43,8 @@ void main() {
     await c.whenIdle();
     await c.addIpa(ipa);
     await c.whenIdle();
-    print(c.log.join('\n'));
+    // ignore: avoid_print
+    print(c.log.join("\n"));
     final app = c.apps.single;
     expect(app.bundleId, endsWith('.${c.team!.id}'));
     expect(c.statusOf(app).phase, AppPhase.ok);

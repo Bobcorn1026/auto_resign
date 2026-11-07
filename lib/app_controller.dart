@@ -39,7 +39,11 @@ class AppController extends ChangeNotifier {
     DateTime Function()? clock,
     this.attachDelay = const Duration(seconds: 3),
     this.attachRetries = 10,
-  }) : now = clock ?? DateTime.now;
+    bool Function()? isInstalledApp,
+  }) : now = clock ?? DateTime.now,
+       isInstalledApp =
+           isInstalledApp ??
+           (() => Platform.resolvedExecutable.startsWith('/Applications/'));
 
   final DeviceService deviceService;
   final ProfileService profileService;
@@ -51,6 +55,9 @@ class AppController extends ChangeNotifier {
   final DateTime Function() now;
   final Duration attachDelay;
   final int attachRetries;
+
+  /// True when running the copy installed in /Applications (not a dev build).
+  final bool Function() isInstalledApp;
 
   LibraryData data = LibraryData();
   List<Device> allDevices = const [];
@@ -109,6 +116,13 @@ class AppController extends ChangeNotifier {
       launchAtLogin = await native.getLaunchAtLogin();
     } on Exception catch (e) {
       _log('讀不到「登入時啟動」狀態：$e');
+    }
+    // Staying resident is the point of the app, so the installed copy turns
+    // launch-at-login on the first time; later the user's choice sticks.
+    if (!data.launchAtLoginInitialized && isInstalledApp()) {
+      await setLaunchAtLogin(true);
+      data.launchAtLoginInitialized = true;
+      await store.save(data);
     }
     native.onResignNow = () => resignAll(notifyResult: true);
     _usbSub = native.usbEvents.listen(_onUsb);
@@ -435,6 +449,11 @@ class AppController extends ChangeNotifier {
   Future<void> setLaunchAtLogin(bool enabled) async {
     try {
       launchAtLogin = await native.setLaunchAtLogin(enabled);
+      if (enabled && !launchAtLogin) {
+        _log('請到 系統設定 → 一般 → 登入項目，允許「自動續簽」在背景執行');
+      } else {
+        _log(launchAtLogin ? '已開啟「登入 Mac 時自動啟動」' : '已關閉「登入 Mac 時自動啟動」');
+      }
     } on Exception catch (e) {
       _log('設定「登入時啟動」失敗：$e');
     }

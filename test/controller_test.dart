@@ -130,6 +130,38 @@ void main() {
     expect(h.profiles.renewed, ['com.satori.calmIg']);
   });
 
+  test(
+    'first run from /Applications turns on launch at login, only once',
+    () async {
+      h = await Harness.create(installedInApplications: true);
+      await h.controller.init();
+      await h.controller.whenIdle();
+      expect(h.native.launchAtLogin, isTrue);
+      expect(h.controller.launchAtLogin, isTrue);
+
+      // The user turns it off; a later start must respect that.
+      await h.controller.setLaunchAtLogin(false);
+      final again = await Harness.create(
+        installedInApplications: true,
+        root: h.root,
+      );
+      await again.controller.init();
+      await again.controller.whenIdle();
+      expect(again.native.launchAtLogin, isFalse);
+      again.controller.dispose();
+    },
+  );
+
+  test(
+    'a debug build outside /Applications leaves login items alone',
+    () async {
+      h = await Harness.create();
+      await h.controller.init();
+      await h.controller.whenIdle();
+      expect(h.native.launchAtLogin, isFalse);
+    },
+  );
+
   test('menu bar "re-sign now" calls resignAll and notifies', () async {
     h = await Harness.create(
       apps: [

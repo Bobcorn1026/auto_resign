@@ -49,5 +49,5 @@ satori 用免費 Apple ID 裝到 iPhone/iPad 的 app，簽名 7 天就過期。�
 flutter build macos --debug                 # → build/macos/Build/Products/Debug/auto_resign.app
 open build/macos/Build/Products/Debug/auto_resign.app
 # 對真的 iPhone 跑外部 .ipa 全流程（會用掉 1 個 App ID，跑完記得從手機刪掉）
-flutter test test_manual/ipa_e2e_test.dart --dart-define=IPA=<path.ipa> --dart-define=UDID=<udid>
+flutter test integration_test/ipa_e2e_test.dart --dart-define=IPA=<path.ipa> --dart-define=UDID=<udid>
 ```

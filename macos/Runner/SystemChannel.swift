@@ -35,6 +35,9 @@ final class SystemChannel {
       do {
         if enabled {
           try SMAppService.mainApp.register()
+          if SMAppService.mainApp.status == .requiresApproval {
+            SMAppService.openSystemSettingsLoginItems()
+          }
         } else {
           try SMAppService.mainApp.unregister()
         }
