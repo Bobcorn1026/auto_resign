@@ -27,6 +27,7 @@ satori 用免費 Apple ID 裝到 iPhone/iPad 的 app，簽名 7 天就過期。�
 - 原生功能（選單列、USB 偵測、登入啟動、通知、選檔）寫在 `macos/Runner/*.swift`，用 MethodChannel/EventChannel，不加 pub 套件
 - 新增 Swift 檔要加進 Xcode 專案：用 CocoaPods 附的 `xcodeproj` ruby gem（見 git log 第 2 個 commit 的做法）
 - 外部 .ipa 的新 bundle ID 用 `<原本>.<TEAMID>`（像 AltStore，避免跟別人的 App ID 撞名）
+- 正式版裝在 `/Applications/auto_resign.app`（ad-hoc 簽名）。從 /Applications 第一次啟動會自動開「登入時啟動」，之後尊重使用者的開關
 - 工作一次只跑一件（`AppController._enqueue`），USB、選單列、視窗同時觸發也不會重疊
 - 所有外部指令都經過 `ProcessRunner`（測試時換成 fake）
 - 資料：`~/Library/Application Support/auto_resign/`（`library.json` + 每個 app 存一份 `.app`）
@@ -48,6 +49,8 @@ satori 用免費 Apple ID 裝到 iPhone/iPad 的 app，簽名 7 天就過期。�
 ~/Developer/tools/flutter_check.sh          # format + analyze + test，只印錯誤
 flutter build macos --debug                 # → build/macos/Build/Products/Debug/auto_resign.app
 open build/macos/Build/Products/Debug/auto_resign.app
+# 更新已安裝的正式版（/Applications/auto_resign.app，登入項目指向它）
+flutter build macos --release && pkill -x auto_resign; rm -rf /Applications/auto_resign.app && ditto build/macos/Build/Products/Release/auto_resign.app /Applications/auto_resign.app && open /Applications/auto_resign.app
 # 對真的 iPhone 跑外部 .ipa 全流程（會用掉 1 個 App ID，跑完記得從手機刪掉）
 flutter test integration_test/ipa_e2e_test.dart --dart-define=IPA=<path.ipa> --dart-define=UDID=<udid>
 ```
