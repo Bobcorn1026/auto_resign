@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AppIDName</key>
+	<string>XC com satori calmIg</string>
+	<key>ApplicationIdentifierPrefix</key>
+	<array>
+		<string>ABCDE12345</string>
+	</array>
+	<key>CreationDate</key>
+	<date>2026-11-07T19:55:25Z</date>
+	<key>Entitlements</key>
+	<dict>
+		<key>application-identifier</key>
+		<string>ABCDE12345.com.satori.calmIg</string>
+		<key>com.apple.developer.team-identifier</key>
+		<string>ABCDE12345</string>
+		<key>get-task-allow</key>
+		<true/>
+		<key>keychain-access-groups</key>
+		<array>
+			<string>ABCDE12345.*</string>
+		</array>
+	</dict>
+	<key>ExpirationDate</key>
+	<date>2026-11-14T19:55:25Z</date>
+	<key>IsXcodeManaged</key>
+	<true/>
+	<key>LocalProvision</key>
+	<true/>
+	<key>Name</key>
+	<string>iOS Team Provisioning Profile: com.satori.calmIg</string>
+	<key>Platform</key>
+	<array>
+		<string>iOS</string>
+		<string>xrOS</string>
+		<string>visionOS</string>
+	</array>
+	<key>ProvisionedDevices</key>
+	<array>
+		<string>00008101-000A1B2C3D4E5F60</string>
+	</array>
+	<key>TeamIdentifier</key>
+	<array>
+		<string>ABCDE12345</string>
+	</array>
+	<key>TeamName</key>
+	<string>Test (Personal Team)</string>
+	<key>TimeToLive</key>
+	<integer>7</integer>
+	<key>UUID</key>
+	<string>00000000-0000-0000-0000-000000000001</string>
+	<key>Version</key>
+	<integer>1</integer>
+</dict>
+</plist>

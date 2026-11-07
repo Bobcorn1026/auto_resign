@@ -1,0 +1,81 @@
+{
+ "info": {
+  "outcome": "success"
+ },
+ "result": {
+  "devices": [
+   {
+    "identifier": "11111111-2222-3333-4444-555555555555",
+    "properties": {
+     "connection": {
+      "pairingState": "paired",
+      "state": "unavailable"
+     },
+     "hardware": {
+      "deviceType": "iPad",
+      "marketingName": "iPad (9th generation)",
+      "platform": "iOS",
+      "reality": "physical",
+      "udid": "00008030-0001A2B3C4D5E6F7",
+      "productType": "iPad12,1"
+     },
+     "state": {
+      "name": "Test iPad",
+      "developerModeStatus": {
+       "disabled": {}
+      }
+     }
+    }
+   },
+   {
+    "identifier": "43956FD3-DC08-4D7F-B508-AA4434621029",
+    "properties": {
+     "connection": {
+      "pairingState": "paired",
+      "state": "connected",
+      "transportType": "sameMachine"
+     },
+     "hardware": {
+      "deviceType": "iPhone",
+      "marketingName": "iPhone 18 Pro",
+      "platform": "iOS",
+      "reality": "simulated",
+      "udid": "43956FD3-DC08-4D7F-B508-AA4434621029",
+      "productType": "iPhone19,2"
+     },
+     "state": {
+      "name": "iPhone 18 Pro",
+      "bootState": "booted"
+     }
+    }
+   },
+   {
+    "identifier": "66666666-7777-8888-9999-AAAAAAAAAAAA",
+    "properties": {
+     "connection": {
+      "pairingState": "paired",
+      "state": "connected",
+      "transportType": "wired"
+     },
+     "hardware": {
+      "deviceType": "iPhone",
+      "marketingName": "iPhone 12 Pro",
+      "platform": "iOS",
+      "reality": "physical",
+      "udid": "00008101-000A1B2C3D4E5F60",
+      "productType": "iPhone13,3"
+     },
+     "state": {
+      "name": "Test iPhone",
+      "developerModeStatus": {
+       "enabled": {
+        "mode": 1
+       }
+      },
+      "bootState": "booted"
+     }
+    }
+   }
+  ]
+ }
+}

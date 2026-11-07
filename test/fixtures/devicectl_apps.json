@@ -1,0 +1,23 @@
+{
+ "info": {
+  "outcome": "success"
+ },
+ "result": {
+  "apps": [
+   {
+    "appClip": false,
+    "builtByDeveloper": true,
+    "bundleIdentifier": "com.satori.calmIg",
+    "bundleVersion": "1",
+    "containerAccessible": true,
+    "defaultApp": false,
+    "hidden": false,
+    "internalApp": false,
+    "name": "清醒IG",
+    "removable": true,
+    "url": "file:///private/var/containers/Bundle/Application/7EB6F592-0E35-479B-96B1-F6F02751B9AD/Runner.app/",
+    "version": "1.0.0"
+   }
+  ]
+ }
+}
