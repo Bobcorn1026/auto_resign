@@ -171,6 +171,8 @@ class Harness {
   }
 
   Future<void> dispose() async {
+    // Let queued work and log appends finish before deleting their folder.
+    await controller.whenIdle();
     controller.dispose();
     await root.delete(recursive: true);
   }

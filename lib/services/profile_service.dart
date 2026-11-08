@@ -201,9 +201,16 @@ class ProfileService {
 /// Turns xcodebuild's provisioning errors into something actionable.
 String explainXcodeFailure(String output) {
   final o = output.toLowerCase();
-  if (o.contains('no account') ||
-      o.contains('no accounts') ||
-      o.contains('session has expired') ||
+  if (o.contains('no account')) {
+    // Seen when Xcode's keychain credentials are gone ("missing
+    // Xcode-Username" in the system log): a running Xcode keeps working from
+    // memory and still looks signed in, but every new xcodebuild finds no
+    // account until the Apple ID is added again.
+    return 'Xcode 命令列讀不到 Apple ID（就算 Xcode 視窗看起來已登入、手動安裝成功也一樣）：'
+        '用 ⌘Q 完全結束 Xcode 再打開，到 Settings → Accounts 重新登入；'
+        '如果帳號看起來正常，就按「−」移除後再按「+」重新登入，然後按「立即續簽」';
+  }
+  if (o.contains('session has expired') ||
       o.contains('sign in') ||
       o.contains('unable to log in')) {
     return 'Xcode 的 Apple ID 登入失效：請打開 Xcode → Settings → Accounts 重新登入';

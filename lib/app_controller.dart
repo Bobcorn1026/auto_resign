@@ -102,9 +102,10 @@ class AppController extends ChangeNotifier {
   Future<void> whenIdle() async {
     while (true) {
       final current = _queue;
+      final log = _logWrite;
       await current;
-      await _logWrite;
-      if (identical(current, _queue)) return;
+      await log;
+      if (identical(current, _queue) && identical(log, _logWrite)) return;
     }
   }
 

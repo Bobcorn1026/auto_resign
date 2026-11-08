@@ -153,10 +153,14 @@ void main() {
 
   group('explainXcodeFailure', () {
     test('account problems', () {
-      expect(
-        explainXcodeFailure('error: No Accounts: Add a new account'),
-        contains('Accounts'),
+      // Xcode's window can still look signed in while xcodebuild finds no
+      // account (its keychain credentials are gone), so say how to fix that.
+      final noAccounts = explainXcodeFailure(
+        'error: No Accounts: Add a new account in Accounts settings.',
       );
+      expect(noAccounts, contains('⌘Q'));
+      expect(noAccounts, contains('重新登入'));
+      expect(noAccounts, contains('看起來已登入'));
       expect(
         explainXcodeFailure('Your session has expired'),
         contains('Accounts'),

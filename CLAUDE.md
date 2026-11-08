@@ -41,6 +41,10 @@ satori 用免費 Apple ID 裝到 iPhone/iPad 的 app，簽名 7 天就過期。�
 - Flutter iOS **debug** build 不能從主畫面直接開，自己的 app 一律用 `flutter build ios --release`
 - App Store 下載的加密 .ipa（`cryptid 1`）不能重簽
 - IOKit 比對 USB 裝置時，`idVendor` 單獨一個不是合法的 USB matching 組合（會什麼都比不到），要放在 `IOPropertyMatch` 裡
+- xcodebuild 回 `No Accounts`，但 Xcode 視窗顯示已登入、手動 build 也成功：Xcode 在鑰匙圈的帳號憑證不見了
+  （系統 log：`missing Xcode-Username`）。開著的 Xcode 用記憶體裡的登入所以看起來正常，新開的 xcodebuild 都讀不到。
+  解法：⌘Q 結束 Xcode 再開，到 Accounts 重新登入（或移除再加入帳號）。
+  查法：`/usr/bin/log show --last 1d --predicate 'process == "xcodebuild"' | grep DVTDeveloperAccountManager`（zsh 的 `log` 是內建指令，要用絕對路徑）
 - 從 Finder 開的 app 拿不到 shell 的 PATH：`SystemProcessRunner` 自己補 `/opt/homebrew/bin`，flutter 用 `zsh -lc 'command -v flutter'` 找
 
 ## 常用指令
