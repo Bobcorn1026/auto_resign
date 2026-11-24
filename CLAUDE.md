@@ -31,6 +31,8 @@ satori 用免費 Apple ID 裝到 iPhone/iPad 的 app，簽名 7 天就過期。�
 - 工作一次只跑一件（`AppController._enqueue`），USB、選單列、視窗同時觸發也不會重疊
 - 所有外部指令都經過 `ProcessRunner`（測試時換成 fake）
 - 資料：`~/Library/Application Support/auto_resign/`（`library.json` + 每個 app 存一份 `.app`）
+- **公開 repo**：github.com/Bobcorn1026/auto_resign（`origin`，只推 `main`）。這個 repo 的 `user.email` 是 GitHub noreply；
+  測試 fixture 只放假的團隊 ID／UDID（真的值、Gmail 不要進 commit）
 
 ## 已知的坑（2026-11 spike：`playground/resign_spike/NOTES.md`）
 
