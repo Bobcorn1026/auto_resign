@@ -39,6 +39,8 @@ satori 用免費 Apple ID 裝到 iPhone/iPad 的 app，簽名 7 天就過期。�
 - 本機描述檔還有效時，xcodebuild **會沿用舊的**（不會延長）。要先把該 App ID 的舊描述檔從
   `~/Library/Developer/Xcode/UserData/Provisioning Profiles/` 移走，Xcode 才會拿一份全新 7 天的
 - `devicectl list devices --json-output` 的 `hardwareProperties` 等欄位已 deprecated，用 `properties.*`
+- Xcode 27 的 CoreDevice 通道要有指令才建立：插著的手機常是 `connection.state: disconnected` + `transportType: wired`，
+  這也算接著（任何 `devicectl device … --device` 指令都會把通道叫起來）；拔掉的是 `unavailable`、沒有 transportType
 - 免費帳號：每台裝置最多 3 個自簽 app；每 7 天最多新建 10 個 App ID（同一個 bundle ID 續簽不耗）
 - Flutter iOS **debug** build 不能從主畫面直接開，自己的 app 一律用 `flutter build ios --release`
 - App Store 下載的加密 .ipa（`cryptid 1`）不能重簽
