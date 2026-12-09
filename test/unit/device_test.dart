@@ -38,6 +38,39 @@ void main() {
       expect(pad.developerModeEnabled, isFalse);
     });
 
+    // Xcode 27 opens the CoreDevice tunnel only when a command needs it, so a
+    // plugged-in iPhone is listed as `disconnected` until then (2026-12-09).
+    test('a plugged-in iPhone without a tunnel yet counts as connected', () {
+      Map<String, dynamic> raw(Map<String, dynamic> connection) => {
+        'result': {
+          'devices': [
+            {
+              'properties': {
+                'hardware': {
+                  'reality': 'physical',
+                  'udid': '00008101-000A1B2C3D4E5F60',
+                },
+                'state': {'name': 'Test iPhone'},
+                'connection': connection,
+              },
+            },
+          ],
+        },
+      };
+      final wired = Device.listFromDevicectlJson(
+        raw({
+          'pairingState': 'paired',
+          'state': 'disconnected',
+          'transportType': 'wired',
+        }),
+      ).single;
+      expect(wired.connected, isTrue);
+      final unplugged = Device.listFromDevicectlJson(
+        raw({'pairingState': 'paired', 'state': 'unavailable'}),
+      ).single;
+      expect(unplugged.connected, isFalse);
+    });
+
     test('usbSerial strips dashes', () {
       final phone = devices.firstWhere((d) => d.name == 'Test iPhone');
       expect(phone.usbSerial, isNot(contains('-')));

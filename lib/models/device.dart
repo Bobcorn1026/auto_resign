@@ -43,7 +43,12 @@ class Device {
               (hardware['marketingName'] as String?) ??
               (hardware['deviceType'] as String?) ??
               '',
-          connected: connection['state'] == 'connected',
+          // `disconnected` + a transport = reachable, tunnel not opened yet
+          // (any devicectl command on it opens one); unplugged = `unavailable`.
+          connected:
+              connection['state'] == 'connected' ||
+              (connection['transportType'] != null &&
+                  connection['state'] != 'unavailable'),
           transport: (connection['transportType'] as String?) ?? '',
           developerModeEnabled:
               devMode is Map && devMode.containsKey('enabled'),
