@@ -218,3 +218,7 @@ App 庫目前只掃 ~/Developer/apps，改成可以在設定裡選一個或多�
 ## 技術棧
 
 Flutter（Dart，只有 macOS target）· Swift（AppKit、IOKit、ServiceManagement、UserNotifications）· Xcode 命令列工具（xcodebuild、codesign、devicectl、security）
+
+## 授權
+
+[MIT License](LICENSE)：可以自由使用、修改、散布（包括商用），只要保留原本的版權與授權聲明。
