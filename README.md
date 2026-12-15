@@ -1,6 +1,8 @@
 # 自動續簽（auto_resign）
 
-> A macOS menu bar app (Flutter) that keeps sideloaded iOS apps alive. Apps signed with a free Apple ID expire after 7 days; plug your iPhone or iPad into the Mac and auto_resign fetches fresh provisioning profiles through the Apple ID already signed in to Xcode, re-signs the apps that are about to expire, and reinstalls them — no password handling, no third-party servers.
+> A macOS menu bar app (Flutter) that keeps sideloaded iOS apps alive. Apps signed with a free Apple ID expire after 7 days; plug your iPhone or iPad into the Mac and auto_resign fetches fresh provisioning profiles through the Apple ID already signed in to Xcode, re-signs the apps that are about to expire, and reinstalls them — no password handling, no third-party servers. This is a pure vibe-coding project: all of the code was written by Claude Code from the author's requests.
+
+> 🤖 **純 vibe coding 專案**：程式碼全部是透過與 AI（[Claude Code](https://claude.com/claude-code)）對話產生的，作者沒有手寫程式；作者負責提需求、做產品決定、在自己的裝置上實際使用並回報問題。
 
 用免費 Apple ID 裝到 iPhone／iPad 上的 app，簽名 **7 天就過期**，過期後點了就閃退，只能每週打開 Xcode 重裝一次。
 自動續簽是一個**常駐在 Mac 選單列**的小工具：登入 Mac 就在背景待命，iPhone／iPad 一插上 USB，就自動把快到期的 app 重新簽名、重新安裝，做完跳通知。
@@ -15,6 +17,17 @@
 </p>
 
 > 這是自用的個人專案，只在作者自己的 Mac 上測過，沒有簽署公證、也沒有上架。
+
+## 解決了哪些麻煩
+
+| 痛點 | 怎麼解決 |
+|---|---|
+| 免費帳號裝的 app 7 天就過期，常常要用的時候才發現打不開 | 平常充電插上 Mac 就自動續簽，不用記日期；視窗裡每台裝置剩幾天一目了然 |
+| 每週要打開 Xcode、選裝置、一個一個按 Run 重裝 | 選單列常駐、全自動，一次處理所有快到期的 app，做完跳通知 |
+| 常見的側載工具（AltStore、Sideloadly）要你把 Apple ID 帳號密碼交給它 | 完全借用 Xcode 已登入的帳號，本身不碰也不存密碼 |
+| 改完自己的 Flutter app，想更新到手機要 build、開 Xcode、簽名、安裝好幾步 | 「從原始碼重新建置並安裝」一鍵完成，覆蓋安裝、app 資料保留 |
+| 續簽失敗時 xcodebuild 吐出幾百行錯誤，看不出問題在哪 | 常見錯誤翻成看得懂的原因與解法（例如「No Accounts」要重登 Xcode），完整 log 另外保存 |
+| 外部 `.ipa` 的 bundle ID 跟別人註冊過的撞名、裝不上去 | 自動改成 `<原本的 ID>.<你的 Team ID>`，擴充功能一起改好 |
 
 ## 功能
 
