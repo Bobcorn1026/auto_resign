@@ -2,7 +2,7 @@
 
 > A macOS menu bar app (Flutter) that keeps sideloaded iOS apps alive. Apps signed with a free Apple ID expire after 7 days; plug your iPhone or iPad into the Mac and auto_resign fetches fresh provisioning profiles through the Apple ID already signed in to Xcode, re-signs the apps that are about to expire, and reinstalls them — no password handling, no third-party servers. This is a pure vibe-coding project: all of the code was written by Claude Code from the author's requests.
 
-> 🤖 **純 vibe coding 專案**：程式碼全部是透過與 AI（[Claude Code](https://claude.com/claude-code)）對話產生的，作者沒有手寫程式；作者負責提需求、做產品決定、在自己的裝置上實際使用並回報問題。
+> 🤖 **純 vibe coding 專案**：程式碼全部是透過與 AI（[Claude Code](https://claude.com/claude-code)）對話產生的，作者沒有手寫程式；作者負責提需求、做產品決定、在自己的裝置上實際使用並回報問題。想照自己的需求改，見〈[用你自己的 AI agent 修改](#用你自己的-ai-agent-修改)〉。
 
 用免費 Apple ID 裝到 iPhone／iPad 上的 app，簽名 **7 天就過期**，過期後點了就閃退，只能每週打開 Xcode 重裝一次。
 自動續簽是一個**常駐在 Mac 選單列**的小工具：登入 Mac 就在背景待命，iPhone／iPad 一插上 USB，就自動把快到期的 app 重新簽名、重新安裝，做完跳通知。
@@ -150,6 +150,70 @@ flutter analyze && flutter test
 flutter test integration_test/ipa_e2e_test.dart \
   --dart-define=IPA=<path.ipa> --dart-define=UDID=<device udid>
 ```
+
+## 用你自己的 AI agent 修改
+
+這個專案本來就是跟 AI agent 對話寫出來的，所以最順的改法也是交給你自己的 agent。以下用 [Claude Code](https://claude.com/claude-code) 示範，Codex CLI、Gemini CLI、Cursor 等工具的流程也差不多。
+
+### 1. 準備環境
+
+1. 安裝 Xcode、Flutter（3.47 以上），跑 `flutter doctor`，確認 Xcode 與 macOS 那幾項是綠勾
+2. 照官網說明安裝你的 AI agent（例如 Claude Code），並登入
+3. 下載專案、打開 agent：
+
+```bash
+git clone https://github.com/Bobcorn1026/auto_resign.git
+cd auto_resign
+flutter pub get
+claude          # 在專案根目錄啟動 Claude Code
+```
+
+### 2. 讓 agent 認識這個專案
+
+- 根目錄的 [`CLAUDE.md`](CLAUDE.md) 是**寫給 AI 看的專案說明**：目標、技術決定、已知的坑、常用指令。Claude Code 每次對話都會自動讀它，所以你不用重新解釋專案
+- 用其他 agent 時，讓它讀同一份檔案就好：
+  - Codex CLI 讀 `AGENTS.md`、Gemini CLI 讀 `GEMINI.md` → `ln -s CLAUDE.md AGENTS.md`（或 `GEMINI.md`）
+  - Cursor 等編輯器 → 第一句話說「先讀 CLAUDE.md」
+- `CLAUDE.md` 提到的幾個東西只存在作者的電腦上，你那邊沒有是正常的，跟 agent 說「CLAUDE.md 裡提到但不存在的檔案就略過」即可：
+  - 上層的 `~/Developer/CLAUDE.md`（作者所有專案共用的規則）
+  - `HANDOFF.md`（換對話時的進度交接，不進 git）
+  - `~/Developer/tools/flutter_check.sh`（等於 `dart format . && flutter analyze && flutter test`）
+  - `playground/resign_spike/NOTES.md`、`~/.claude/plans/` 的計畫檔
+- 第一次可以先問它：「讀過 CLAUDE.md 和 lib/，用 10 行跟我說這個 app 怎麼運作」
+
+### 3. 一次修改的流程（作者實際的做法）
+
+1. **用白話說你要什麼、為什麼**：描述痛點和想要的結果就好，不用指定怎麼寫
+2. **大功能先規劃**：「先不要改程式，提出做法和要改哪些檔案，等我確認」（Claude Code 可切到 plan mode）。有好幾種做法時，叫它列選項並附推薦
+3. **先寫測試**：新功能先寫測試；修 bug 先寫一個會失敗的測試把 bug 重現出來
+4. **改完一定跑檢查**：`dart format . && flutter analyze && flutter test`，0 個 error／warning、測試全過才算完成。讓 agent 自己跑指令、自己讀結果，比你複製貼上快
+5. **改到畫面就實際跑起來看**：`flutter build macos --debug` 後打開 app，叫 agent 截圖檢查，不要只相信測試
+6. **自己用一次**：有問題直接把現象、截圖、紀錄裡的錯誤貼給它
+7. **小步 commit**：能跑、測試會過就 commit 一次（例如 `feat: …`、`fix: …`）；改壞了用 git 退回，不要叫它手動拼回去
+8. **一個對話做一件事**：做完一件事、或對話太長時開新對話；有新的決定或踩到新的坑，叫它更新進 `CLAUDE.md`，下次的對話就會記得
+
+卡住時：叫它整理「試過什麼、看到什麼、懷疑什麼」再提下一步；同一個方法試了 3 次還不行就換方向。
+
+### 4. 可以直接拿去用的指令範例
+
+```text
+App 庫目前只掃 ~/Developer/apps，改成可以在設定裡選一個或多個專案資料夾。
+
+插上手機續簽完成時，通知裡加上「下次最早到期」的日期，點通知直接打開視窗。
+
+加入 Wi-Fi 續簽：裝置透過區域網路被 Xcode 看到時，也照同樣的門檻自動續簽。先規劃，等我確認。
+
+續簽失敗時，視窗裡那個 app 的卡片加一個「看詳細紀錄」按鈕，只顯示這次失敗的相關 log。
+```
+
+### 5. 改這個專案之前要知道的
+
+- **專案資料夾寫死在 `lib/main.dart`**（`appsRoot: '$home/Developer/apps'`），你的 Flutter 專案放在別處的話，這是第一個要改的地方
+- **所有外部指令都要經過 `ProcessRunner`**：新增指令時，叫 agent 同時在 `test/support/` 的假 runner 補上對應的假輸出，測試才不會真的去呼叫 xcodebuild
+- **新增 Swift 檔要加進 Xcode 專案**：叫它用 CocoaPods 附的 `xcodeproj` ruby gem 加，不要手改 `project.pbxproj`
+- **原生功能寫在 `macos/Runner/*.swift`、不加 pub 套件**：這是原作者的選擇，你要加套件也可以，但先叫 agent 說明用途和替代方案
+- **這是公開 repo 的話**：測試 fixture 只放假的 Team ID／UDID，真的值、email 不要 commit
+- **真機端對端測試會用掉免費帳號的 App ID 額度**（每 7 天 10 個），平常用單元測試就好
 
 ## 技術棧
 
